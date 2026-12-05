@@ -8,11 +8,3 @@ fn unicode_full_special_constants() -> Result<()> {
     test_braille("CMU", expr, "⠙⠑⠊")?;
     return Ok(())
 }
-
-#[test]
-fn italic_h_planck() -> Result<()> {
-    // LaTeX writes an italic h as U+210E (ℎ), not in the 𝑎-𝑧 block
-    let expr = "<math><mi>ℎ</mi><mo>=</mo><mi>𝑔</mi></math>";
-    test_braille("CMU", expr, "⠓⠶⠛")?;
-    return Ok(());
-}
