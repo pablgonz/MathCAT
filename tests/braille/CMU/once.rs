@@ -1926,3 +1926,37 @@ fn money_appendix_2_3_2() -> Result<()> {
     return Ok(());
 
 }
+
+#[test]
+fn divides() -> Result<()> {
+    // CMU 14.2: "6|x" is "#f% x"; "∣" (\mid) is the same sign
+    let expr = "<math><mn>6</mn><mo>∣</mo><mi>x</mi></math>";
+    test_braille("CMU", expr, "⠼⠋⠸⠀⠭")?;
+    // the blank is added only when the next sign has dots 1, 2 or 3
+    let expr = "<math><mi>a</mi><mo>|</mo><mi>b</mi></math>";
+    test_braille("CMU", expr, "⠁⠸⠀⠃")?;
+    let expr = "<math><mi>A</mi><mo>|</mo><mi>B</mi></math>";
+    test_braille("CMU", expr, "⠨⠁⠸⠨⠃")?;
+    return Ok(());
+}
+
+#[test]
+fn angle() -> Result<()> {
+    // CMU 11.1: "ángulo A" is "^:{a"
+    let expr = "<math><mo>∠</mo><mi>A</mi></math>";
+    test_braille("CMU", expr, "⠘⠒⠨⠁")?;
+    // "ángulo aob" is "^:?aob}": more than one letter goes in auxiliary parentheses
+    let expr = "<math><mo>∠</mo><mi>a</mi><mi>o</mi><mi>b</mi></math>";
+    test_braille("CMU", expr, "⠘⠒⠢⠁⠕⠃⠔")?;
+    let expr = "<math><mo>∠</mo><mi>A</mi><mi>B</mi><mi>C</mi></math>";
+    test_braille("CMU", expr, "⠘⠒⠢⠨⠁⠨⠃⠨⠉⠔")?;
+    return Ok(());
+}
+
+#[test]
+fn degree_celsius() -> Result<()> {
+    // CMU apéndice 1.2: "°C" is ">{c"
+    let expr = "<math><mn>25</mn><mo>℃</mo></math>";
+    test_braille("CMU", expr, "⠼⠃⠑⠴⠨⠉")?;
+    return Ok(());
+}
